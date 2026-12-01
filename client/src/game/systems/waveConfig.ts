@@ -9,21 +9,21 @@ export interface WaveDifficulty {
   minSpecials: number;
 }
 
-export const WAVES_PER_STAGE = 5;
+export const WAVES_PER_STAGE = 7;
 
-export const NEXT_WAVE_DELAY = 250;
-export const WAVE_ADVANCE_TIMEOUT = 1200;
-export const FINAL_WAVE_CLEAR_DELAY = 800;
+export const NEXT_WAVE_DELAY = 450;
+export const WAVE_ADVANCE_TIMEOUT = 2400;
+export const FINAL_WAVE_CLEAR_DELAY = 1000;
 
 const WAVE_DIFFICULTY = {
-  enemyCount: [5, 9],
-  spawnInterval: [400, 220],
-  speedMultiplier: [1, 1.3],
+  enemyCount: [4, 7],
+  spawnInterval: [500, 300],
+  speedMultiplier: [1, 1.2],
   forkChance: [0.1, 0.26],
   graterChance: [0, 0.16],
   basilChance: [0.45, 0.6],
   zigzagChance: [0.25, 0.45],
-  minSpecials: [1, 3],
+  minSpecials: [1, 2],
 } as const;
 
 const lerp = (start: number, end: number, progress: number) =>
@@ -52,16 +52,17 @@ export const getWaveDifficulty = (
           WAVE_DIFFICULTY.enemyCount[1],
           progress,
         ),
-      ) + stageLevel * 2,
+      ) + stageLevel,
 
     spawnInterval: Math.max(
-      160,
+      220,
       Math.round(
         lerp(
           WAVE_DIFFICULTY.spawnInterval[0],
           WAVE_DIFFICULTY.spawnInterval[1],
           progress,
-        ) - stageLevel * 80,
+        ) -
+          stageLevel * 40,
       ),
     ),
 
@@ -71,7 +72,8 @@ export const getWaveDifficulty = (
           WAVE_DIFFICULTY.speedMultiplier[0],
           WAVE_DIFFICULTY.speedMultiplier[1],
           progress,
-        ) + stageLevel * 0.2
+        ) +
+        stageLevel * 0.1
       ).toFixed(2),
     ),
 
@@ -81,7 +83,8 @@ export const getWaveDifficulty = (
         WAVE_DIFFICULTY.forkChance[0],
         WAVE_DIFFICULTY.forkChance[1],
         progress,
-      ) + stageLevel * 0.05,
+      ) +
+        stageLevel * 0.05,
     ),
 
     graterChance: Math.min(
@@ -90,17 +93,19 @@ export const getWaveDifficulty = (
         WAVE_DIFFICULTY.graterChance[0],
         WAVE_DIFFICULTY.graterChance[1],
         progress,
-      ) + stageLevel * 0.08,
+      ) +
+        stageLevel * 0.08,
     ),
 
     basilChance: Math.min(
-  0.65,
-  lerp(
-    WAVE_DIFFICULTY.basilChance[0],
-    WAVE_DIFFICULTY.basilChance[1],
-    progress,
-  ) + stageLevel * 0.03,
-),
+      0.65,
+      lerp(
+        WAVE_DIFFICULTY.basilChance[0],
+        WAVE_DIFFICULTY.basilChance[1],
+        progress,
+      ) +
+        stageLevel * 0.03,
+    ),
 
     zigzagChance: Math.min(
       0.6,
@@ -108,7 +113,8 @@ export const getWaveDifficulty = (
         WAVE_DIFFICULTY.zigzagChance[0],
         WAVE_DIFFICULTY.zigzagChance[1],
         progress,
-      ) + stageLevel * 0.08,
+      ) +
+        stageLevel * 0.08,
     ),
 
     minSpecials:

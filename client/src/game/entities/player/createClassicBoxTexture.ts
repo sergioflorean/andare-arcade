@@ -5,163 +5,165 @@ const TEXTURE_KEY = "classic-box";
 export const createClassicBoxTexture = (
   scene: Phaser.Scene,
 ) => {
-  if (scene.textures.exists(TEXTURE_KEY)) {
-    return;
-  }
+  if (scene.textures.exists(TEXTURE_KEY)) return;
 
-  const graphics = scene.make.graphics({
-    x: 0,
-    y: 0,
+  const graphics = scene.make.graphics({ x: 0, y: 0 });
 
-  });
+  const OUTLINE = 0x801a2b;
 
-  const OUTLINE = 0x2a1c16;
-  const HULL = 0xf0eadc;
-  const HULL_SHADE = 0xc9c1b1;
-  const RED = 0xe43b2f;
-  const DARK_RED = 0xb22a22;
-  const BLUE = 0x2f69b3;
-  const BLUE_LIGHT = 0x74a8f0;
-  const ENGINE = 0x5c5f69;
-  const FLAME_YELLOW = 0xffcf3a;
-  const FLAME_ORANGE = 0xff7a1a;
-  const FLAME_RED = 0xe0451d;
+  const RED_DARK = 0xa31f32;
+  const RED = 0xd33345;
 
-  // Fondo transparente total: sprite aprox 32x32 dentro de 40x40
-  // La nave apunta hacia arriba.
+  const CREAM_DARK = 0xd8cfc0;
+  const CREAM = 0xf5eddf;
+  const CREAM_LIGHT = 0xfffaf0;
 
-  // ========= PUNTA LARGA =========
-  graphics.fillStyle(HULL, 1);
-  graphics.fillTriangle(20, 2, 16, 14, 24, 14);
+  const YELLOW_DARK = 0xd69c1e;
+  const YELLOW = 0xf5c739;
+  const YELLOW_LIGHT = 0xffdf62;
 
-  graphics.fillStyle(HULL_SHADE, 1);
-  graphics.fillTriangle(20, 4, 20, 14, 24, 14);
+  const GREEN_DARK = 0x176234;
+  const GREEN = 0x319b50;
 
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeTriangle(20, 2, 16, 14, 24, 14);
+  const ENGINE_DARK = 0x444958;
+  const ENGINE = 0x70798b;
 
-  graphics.fillStyle(RED, 1);
-  graphics.fillRect(19, 3, 2, 9);
-  graphics.fillRect(17, 11, 1, 4);
-  graphics.fillRect(22, 11, 1, 4);
+  const FLAME_RED = 0xf04a24;
+  const FLAME_ORANGE = 0xff861d;
+  const FLAME_YELLOW = 0xffdc4d;
 
-  // ========= CABINA / CUERPO FRONTAL =========
-  graphics.fillStyle(HULL, 1);
-  graphics.fillRoundedRect(14, 12, 12, 12, 2);
+  // --------------------------------------------------
+  // PASTA
+  // --------------------------------------------------
 
-  graphics.fillStyle(HULL_SHADE, 1);
-  graphics.fillRect(20, 12, 6, 12);
+  graphics.fillStyle(OUTLINE, 1);
+  graphics.fillRect(7, 2, 12, 5);
 
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeRoundedRect(14, 12, 12, 12, 2);
+  graphics.fillStyle(YELLOW_DARK, 1);
+  graphics.fillRect(8, 3, 10, 4);
 
-  graphics.fillStyle(BLUE, 1);
-  graphics.fillRoundedRect(17, 14, 6, 8, 2);
+  graphics.fillStyle(YELLOW, 1);
+  graphics.fillRect(9, 2, 2, 4);
+  graphics.fillRect(12, 3, 2, 4);
+  graphics.fillRect(15, 2, 2, 4);
 
-  graphics.fillStyle(BLUE_LIGHT, 1);
-  graphics.fillRect(18, 15, 1, 5);
-  graphics.fillRect(20, 15, 1, 6);
+  graphics.fillStyle(YELLOW_LIGHT, 1);
+  graphics.fillRect(10, 3, 1, 3);
+  graphics.fillRect(13, 3, 1, 3);
 
-  graphics.lineStyle(1, 0x17385c, 1);
-  graphics.strokeRoundedRect(17, 14, 6, 8, 2);
+  // Albahaca
+  graphics.fillStyle(GREEN_DARK, 1);
+  graphics.fillRect(17, 1, 4, 5);
+  graphics.fillRect(19, 0, 3, 3);
 
-  // ========= CUERPO CENTRAL =========
-  graphics.fillStyle(HULL, 1);
-  graphics.fillRoundedRect(12, 22, 16, 7, 2);
+  graphics.fillStyle(GREEN, 1);
+  graphics.fillRect(18, 2, 2, 3);
+  graphics.fillRect(20, 1, 1, 2);
 
-  graphics.fillStyle(HULL_SHADE, 1);
-  graphics.fillRect(20, 22, 8, 7);
+  // --------------------------------------------------
+  // CAJA PRINCIPAL
+  // --------------------------------------------------
 
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeRoundedRect(12, 22, 16, 7, 2);
+  graphics.fillStyle(OUTLINE, 1);
+  graphics.fillRect(5, 6, 17, 13);
+  graphics.fillRect(6, 5, 15, 15);
 
-  // Emblema A visible
-  graphics.fillStyle(RED, 1);
-  graphics.fillTriangle(20, 24, 17, 28, 23, 28);
-  graphics.fillRect(19, 26, 2, 3);
-  graphics.fillStyle(0xf2d268, 1);
-  graphics.fillRect(17, 29, 6, 1);
+  graphics.fillStyle(RED_DARK, 1);
+  graphics.fillRect(6, 7, 15, 12);
+  graphics.fillRect(7, 6, 13, 13);
 
-  // ========= ALAS MÁS ATRÁS =========
-  graphics.fillStyle(HULL, 1);
+  // Frente blanco
+  graphics.fillStyle(CREAM, 1);
+  graphics.fillRect(8, 8, 11, 10);
 
-  // Ala izquierda
-  graphics.fillTriangle(12, 22, 4, 28, 12, 31);
-  graphics.fillTriangle(12, 31, 5, 33, 12, 35);
+  graphics.fillStyle(CREAM_LIGHT, 1);
+  graphics.fillRect(9, 8, 9, 2);
 
-  // Ala derecha
-  graphics.fillTriangle(28, 22, 36, 28, 28, 31);
-  graphics.fillTriangle(28, 31, 35, 33, 28, 35);
+  // Costado de la caja
+  graphics.fillStyle(CREAM_DARK, 1);
+  graphics.fillRect(18, 9, 2, 8);
 
-  graphics.fillStyle(HULL_SHADE, 1);
-  graphics.fillTriangle(28, 22, 36, 28, 28, 31);
-  graphics.fillTriangle(28, 31, 35, 33, 28, 35);
+  // Bordes superiores
+  graphics.fillStyle(CREAM, 1);
+  graphics.fillRect(6, 6, 15, 3);
 
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeTriangle(12, 22, 4, 28, 12, 31);
-  graphics.strokeTriangle(12, 31, 5, 33, 12, 35);
-  graphics.strokeTriangle(28, 22, 36, 28, 28, 31);
-  graphics.strokeTriangle(28, 31, 35, 33, 28, 35);
+  graphics.fillStyle(CREAM_LIGHT, 1);
+  graphics.fillRect(7, 6, 13, 1);
 
-  // Franjas rojas de alas
-  graphics.fillStyle(RED, 1);
-  graphics.fillTriangle(10, 24, 6, 28, 10, 29);
-  graphics.fillTriangle(30, 24, 34, 28, 30, 29);
+  // --------------------------------------------------
+  // LOGO ANDARE
+  // --------------------------------------------------
 
-  // Cañones laterales verticales
-  graphics.fillStyle(HULL, 1);
-  graphics.fillRoundedRect(3, 24, 3, 10, 1);
-  graphics.fillRoundedRect(34, 24, 3, 10, 1);
+  graphics.fillStyle(YELLOW, 1);
+  graphics.fillRect(9, 13, 3, 1);
+  graphics.fillRect(17, 14, 2, 1);
 
-  graphics.fillStyle(HULL_SHADE, 1);
-  graphics.fillRect(5, 24, 1, 10);
-  graphics.fillRect(36, 24, 1, 10);
+  graphics.fillStyle(RED_DARK, 1);
+  graphics.fillRect(12, 11, 2, 6);
+  graphics.fillRect(16, 11, 2, 6);
+  graphics.fillRect(14, 10, 2, 2);
+  graphics.fillRect(13, 13, 4, 2);
 
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeRoundedRect(3, 24, 3, 10, 1);
-  graphics.strokeRoundedRect(34, 24, 3, 10, 1);
+  // --------------------------------------------------
+  // ALAS / TURBINAS LATERALES
+  // --------------------------------------------------
+
+  graphics.fillStyle(OUTLINE, 1);
+  graphics.fillRect(2, 10, 4, 6);
+  graphics.fillRect(21, 10, 4, 6);
 
   graphics.fillStyle(RED, 1);
-  graphics.fillRect(4, 26, 1, 2);
-  graphics.fillRect(35, 26, 1, 2);
+  graphics.fillRect(3, 11, 3, 4);
+  graphics.fillRect(22, 11, 3, 4);
 
-  // ========= UNIONES DE ALA / CUERPO =========
+  graphics.fillStyle(CREAM, 1);
+  graphics.fillRect(4, 11, 2, 3);
+  graphics.fillRect(23, 11, 2, 3);
+
+  graphics.fillStyle(YELLOW, 1);
+  graphics.fillRect(3, 12, 1, 2);
+  graphics.fillRect(22, 12, 1, 2);
+
+  // --------------------------------------------------
+  // MOTORES
+  // Ajustados: un poco más hacia afuera y arriba
+  // --------------------------------------------------
+
+  graphics.fillStyle(OUTLINE, 1);
+  graphics.fillRect(2, 16, 4, 4);   // izquierdo
+  graphics.fillRect(21, 16, 4, 4);  // derecho
+  graphics.fillRect(11, 19, 6, 3);  // central
+
+  graphics.fillStyle(ENGINE_DARK, 1);
+  graphics.fillRect(3, 17, 2, 3);   // izquierdo
+  graphics.fillRect(22, 17, 2, 3);  // derecho
+  graphics.fillRect(12, 20, 4, 2);  // central
+
   graphics.fillStyle(ENGINE, 1);
-  graphics.fillRect(10, 28, 3, 4);
-  graphics.fillRect(27, 28, 3, 4);
+  graphics.fillRect(3, 17, 2, 1);   // izquierdo
+  graphics.fillRect(22, 17, 2, 1);  // derecho
+  graphics.fillRect(13, 20, 2, 1);  // central
 
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeRect(10, 28, 3, 4);
-  graphics.strokeRect(27, 28, 3, 4);
-
-  // ========= MOTORES =========
-  graphics.fillStyle(ENGINE, 1);
-  graphics.fillRect(17, 30, 2, 4);
-  graphics.fillRect(21, 30, 2, 4);
-
-  graphics.lineStyle(1, OUTLINE, 1);
-  graphics.strokeRect(17, 30, 2, 4);
-  graphics.strokeRect(21, 30, 2, 4);
-
-  graphics.fillStyle(FLAME_YELLOW, 1);
-  graphics.fillRect(17, 34, 2, 3);
-  graphics.fillRect(21, 34, 2, 3);
-
-  graphics.fillStyle(FLAME_ORANGE, 1);
-  graphics.fillRect(17, 36, 2, 2);
-  graphics.fillRect(21, 36, 2, 2);
+  // --------------------------------------------------
+  // FLAMAS
+  // Alineadas justo debajo de esas turbinas
+  // --------------------------------------------------
 
   graphics.fillStyle(FLAME_RED, 1);
-  graphics.fillRect(17, 38, 2, 1);
-  graphics.fillRect(21, 38, 2, 1);
+  graphics.fillRect(3, 20, 2, 2);   // izquierda
+  graphics.fillRect(22, 20, 2, 2);  // derecha
+  graphics.fillRect(12, 22, 4, 2);  // central
 
-  // ========= DETALLES FINALES =========
-  graphics.fillStyle(DARK_RED, 1);
-  graphics.fillRect(14, 24, 1, 2);
-  graphics.fillRect(25, 24, 1, 2);
-  graphics.fillRect(18, 28, 1, 1);
-  graphics.fillRect(21, 28, 1, 1);
+  graphics.fillStyle(FLAME_ORANGE, 1);
+  graphics.fillRect(3, 20, 2, 1);   // izquierda
+  graphics.fillRect(22, 20, 2, 1);  // derecha
+  graphics.fillRect(13, 22, 2, 2);  // central
 
-  graphics.generateTexture(TEXTURE_KEY, 40, 40);
+  graphics.fillStyle(FLAME_YELLOW, 1);
+  graphics.fillRect(4, 20, 1, 1);   // izquierda
+  graphics.fillRect(23, 20, 1, 1);  // derecha
+  graphics.fillRect(13, 22, 2, 1);  // central
+
+  graphics.generateTexture(TEXTURE_KEY, 27, 24);
   graphics.destroy();
 };
