@@ -63,8 +63,8 @@ const PLAYER_START_Y = 245;
 const RESPAWN_DELAY = 500;
 const BOSS_SCORE = 2000;
 
-const INITIAL_LIVES = 10;
-const INITIAL_STAGE = 2;
+const INITIAL_LIVES = 5;
+const INITIAL_STAGE = 1;
 
 export class GameScene extends Phaser.Scene {
   private player!: Player;
@@ -118,9 +118,8 @@ export class GameScene extends Phaser.Scene {
     this.statsManager = new StatsManager();
     this.powerUpManager = new PowerUpManager(this);
 
-    this.shootingManager = new ShootingManager(
-      this,
-      () => this.statsManager.recordShot(),
+    this.shootingManager = new ShootingManager(this, () =>
+      this.statsManager.recordShot(),
     );
 
     this.hitEffectManager = new HitEffectManager(this);
@@ -143,17 +142,13 @@ export class GameScene extends Phaser.Scene {
 
     this.powerUpManager.setPlayer(this.player);
 
-    this.uiManager.createHud(
-      this.statsManager.getScore(),
-      this.lives,
-    );
+    this.uiManager.createHud(this.statsManager.getScore(), this.lives);
 
     this.updateComboHud();
     this.startStage();
 
-    this.events.once(
-      Phaser.Scenes.Events.SHUTDOWN,
-      () => this.starfieldManager.destroy(),
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+      this.starfieldManager.destroy(),
     );
   }
 
@@ -185,23 +180,13 @@ export class GameScene extends Phaser.Scene {
         this.player.x,
         this.player.y,
         (x, y, targetX, targetY) => {
-          this.spawnGraterProjectile(
-            x,
-            y,
-            targetX,
-            targetY,
-          );
+          this.spawnGraterProjectile(x, y, targetX, targetY);
         },
         (x, y) => {
           this.spawnColanderBurst(x, y);
         },
         (x, y, velocityX, velocityY) => {
-          this.spawnPepperProjectile(
-            x,
-            y,
-            velocityX,
-            velocityY,
-          );
+          this.spawnPepperProjectile(x, y, velocityX, velocityY);
         },
         () => {
           this.spawnBoilingWaterHazard(enemy);
@@ -299,10 +284,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     if (this.isGameOver) {
-      if (
-        this.isResultsVisible &&
-        this.inputManager.isStartPressed()
-      ) {
+      if (this.isResultsVisible && this.inputManager.isStartPressed()) {
         this.scene.restart();
       }
 
@@ -313,10 +295,7 @@ export class GameScene extends Phaser.Scene {
       return false;
     }
 
-    if (
-      this.isResultsVisible &&
-      this.inputManager.isStartPressed()
-    ) {
+    if (this.isResultsVisible && this.inputManager.isStartPressed()) {
       if (this.currentStage < TOTAL_STAGES) {
         this.startNextStage();
       } else {
@@ -337,12 +316,7 @@ export class GameScene extends Phaser.Scene {
         type: EnemyType,
         speedMultiplier: number,
       ) => {
-        this.spawnEnemy(
-          x,
-          pattern,
-          type,
-          speedMultiplier,
-        );
+        this.spawnEnemy(x, pattern, type, speedMultiplier);
       },
       (waveNumber: number) => {
         this.uiManager.updateWave(waveNumber);
@@ -377,42 +351,29 @@ export class GameScene extends Phaser.Scene {
     this.boss = undefined;
     this.destroyBossHealthBar();
 
-    this.player.setPosition(
-      PLAYER_START_X,
-      PLAYER_START_Y,
-    );
+    this.player.setPosition(PLAYER_START_X, PLAYER_START_Y);
 
     this.player.setVisible(true);
     this.player.setAlpha(1);
     this.player.setVelocity(0, 0);
 
-    const body =
-      this.player.body as Phaser.Physics.Arcade.Body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
 
     body.enable = true;
 
     this.physics.resume();
 
-    this.uiManager.updateScore(
-      this.statsManager.getScore(),
-    );
+    this.uiManager.updateScore(this.statsManager.getScore());
 
     this.uiManager.updateLives(this.lives);
 
-    this.uiManager.showStageIntro(
-      this.currentStage,
-      () => {
-        if (
-          this.isGameOver ||
-          this.isStageClear ||
-          this.isGameComplete
-        ) {
-          return;
-        }
+    this.uiManager.showStageIntro(this.currentStage, () => {
+      if (this.isGameOver || this.isStageClear || this.isGameComplete) {
+        return;
+      }
 
-        this.startStage();
-      },
-    );
+      this.startStage();
+    });
   }
 
   private clearStageObjects() {
@@ -431,24 +392,11 @@ export class GameScene extends Phaser.Scene {
     type: EnemyType,
     speedMultiplier: number,
   ) {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
-    this.enemies.push(
-      new Enemy(
-        this,
-        x,
-        -16,
-        pattern,
-        type,
-        speedMultiplier,
-      ),
-    );
+    this.enemies.push(new Enemy(this, x, -16, pattern, type, speedMultiplier));
   }
 
   private spawnBossProjectile(
@@ -467,13 +415,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.bossProjectiles.push(
-      new BossProjectile(
-        this,
-        x,
-        y,
-        velocityX,
-        velocityY,
-      ),
+      new BossProjectile(this, x, y, velocityX, velocityY),
     );
   }
 
@@ -483,34 +425,17 @@ export class GameScene extends Phaser.Scene {
     targetX: number,
     targetY: number,
   ) {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
     this.graterProjectiles.push(
-      new GraterProjectile(
-        this,
-        x,
-        y,
-        targetX,
-        targetY,
-      ),
+      new GraterProjectile(this, x, y, targetX, targetY),
     );
   }
 
-  private spawnColanderBurst(
-    x: number,
-    y: number,
-  ) {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+  private spawnColanderBurst(x: number, y: number) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
@@ -522,13 +447,7 @@ export class GameScene extends Phaser.Scene {
 
     shots.forEach(({ velocityX, velocityY }) => {
       this.colanderProjectiles.push(
-        new ColanderProjectile(
-          this,
-          x,
-          y,
-          velocityX,
-          velocityY,
-        ),
+        new ColanderProjectile(this, x, y, velocityX, velocityY),
       );
     });
   }
@@ -539,59 +458,29 @@ export class GameScene extends Phaser.Scene {
     velocityX: number,
     velocityY: number,
   ) {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
     this.pepperProjectiles.push(
-      new PepperProjectile(
-        this,
-        x,
-        y,
-        velocityX,
-        velocityY,
-      ),
+      new PepperProjectile(this, x, y, velocityX, velocityY),
     );
   }
 
-  private spawnBoilingWaterHazard(
-    owner: Phaser.Physics.Arcade.Sprite,
-  ) {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+  private spawnBoilingWaterHazard(owner: Phaser.Physics.Arcade.Sprite) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
-    this.boilingWaterHazards.push(
-      new BoilingWaterHazard(
-        this,
-        owner,
-      ),
-    );
+    this.boilingWaterHazards.push(new BoilingWaterHazard(this, owner));
   }
 
   private spawnRollingPinTrail(y: number) {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
-    this.rollingPinTrails.push(
-      new RollingPinTrailHazard(
-        this,
-        y,
-      ),
-    );
+    this.rollingPinTrails.push(new RollingPinTrailHazard(this, y));
   }
 
   private spawnDoughStrip(
@@ -610,19 +499,11 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.doughStripProjectiles.push(
-      new DoughStripProjectile(
-        this,
-        x,
-        y,
-        velocityX,
-        velocityY,
-      ),
+      new DoughStripProjectile(this, x, y, velocityX, velocityY),
     );
   }
 
-  private spawnPastaRollerLane(
-    x: number,
-  ) {
+  private spawnPastaRollerLane(x: number) {
     if (
       this.isGameOver ||
       this.isStageClear ||
@@ -632,75 +513,39 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
-    this.pastaRollerLaneHazards.push(
-      new PastaRollerLaneHazard(
-        this,
-        x,
-      ),
-    );
+    this.pastaRollerLaneHazards.push(new PastaRollerLaneHazard(this, x));
   }
 
   private updateEnemyProjectiles() {
-    this.bossProjectiles.forEach(
-      (projectile) => projectile.update(),
-    );
+    this.bossProjectiles.forEach((projectile) => projectile.update());
 
-    this.graterProjectiles.forEach(
-      (projectile) => projectile.update(),
-    );
+    this.graterProjectiles.forEach((projectile) => projectile.update());
 
-    this.colanderProjectiles.forEach(
-      (projectile) => projectile.update(),
-    );
+    this.colanderProjectiles.forEach((projectile) => projectile.update());
 
-    this.pepperProjectiles.forEach(
-      (projectile) => projectile.update(),
-    );
+    this.pepperProjectiles.forEach((projectile) => projectile.update());
 
-    this.doughStripProjectiles.forEach(
-      (projectile) => projectile.update(),
-    );
+    this.doughStripProjectiles.forEach((projectile) => projectile.update());
 
-    this.boilingWaterHazards.forEach(
-      (hazard) => hazard.update(),
-    );
+    this.boilingWaterHazards.forEach((hazard) => hazard.update());
 
-    this.pastaRollerLaneHazards.forEach(
-      (hazard) => hazard.update(),
-    );
+    this.pastaRollerLaneHazards.forEach((hazard) => hazard.update());
   }
 
   private updateBoss(time: number) {
-    if (
-      !this.boss?.active ||
-      !this.isBossActive
-    ) {
+    if (!this.boss?.active || !this.isBossActive) {
       return;
     }
 
-    if (
-      this.boss instanceof PastaMachineBoss
-    ) {
+    if (this.boss instanceof PastaMachineBoss) {
       this.boss.update(
         time,
         this.player.x,
-        (
-          x,
-          y,
-          velocityX,
-          velocityY,
-        ) => {
-          this.spawnDoughStrip(
-            x,
-            y,
-            velocityX,
-            velocityY,
-          );
+        (x, y, velocityX, velocityY) => {
+          this.spawnDoughStrip(x, y, velocityX, velocityY);
         },
         (laneX) => {
-          this.spawnPastaRollerLane(
-            laneX,
-          );
+          this.spawnPastaRollerLane(laneX);
         },
       );
 
@@ -711,101 +556,64 @@ export class GameScene extends Phaser.Scene {
       time,
       this.player.x,
       this.player.y,
-      (
-        x,
-        y,
-        velocityX,
-        velocityY,
-      ) => {
-        this.spawnBossProjectile(
-          x,
-          y,
-          velocityX,
-          velocityY,
-        );
+      (x, y, velocityX, velocityY) => {
+        this.spawnBossProjectile(x, y, velocityX, velocityY);
       },
     );
   }
 
   private cleanupInactiveObjects() {
-    this.enemies =
-      this.enemies.filter(
-        (enemy) => enemy.active,
-      );
+    this.enemies = this.enemies.filter((enemy) => enemy.active);
 
-    this.bossProjectiles =
-      this.bossProjectiles.filter(
-        (projectile) => projectile.active,
-      );
+    this.bossProjectiles = this.bossProjectiles.filter(
+      (projectile) => projectile.active,
+    );
 
-    this.graterProjectiles =
-      this.graterProjectiles.filter(
-        (projectile) => projectile.active,
-      );
+    this.graterProjectiles = this.graterProjectiles.filter(
+      (projectile) => projectile.active,
+    );
 
-    this.colanderProjectiles =
-      this.colanderProjectiles.filter(
-        (projectile) => projectile.active,
-      );
+    this.colanderProjectiles = this.colanderProjectiles.filter(
+      (projectile) => projectile.active,
+    );
 
-    this.pepperProjectiles =
-      this.pepperProjectiles.filter(
-        (projectile) => projectile.active,
-      );
+    this.pepperProjectiles = this.pepperProjectiles.filter(
+      (projectile) => projectile.active,
+    );
 
-    this.doughStripProjectiles =
-      this.doughStripProjectiles.filter(
-        (projectile) => projectile.active,
-      );
+    this.doughStripProjectiles = this.doughStripProjectiles.filter(
+      (projectile) => projectile.active,
+    );
 
-    this.boilingWaterHazards =
-      this.boilingWaterHazards.filter(
-        (hazard) => hazard.active,
-      );
+    this.boilingWaterHazards = this.boilingWaterHazards.filter(
+      (hazard) => hazard.active,
+    );
 
-    this.rollingPinTrails =
-      this.rollingPinTrails.filter(
-        (trail) => trail.active,
-      );
+    this.rollingPinTrails = this.rollingPinTrails.filter(
+      (trail) => trail.active,
+    );
 
-    this.pastaRollerLaneHazards =
-      this.pastaRollerLaneHazards.filter(
-        (hazard) => hazard.active,
-      );
+    this.pastaRollerLaneHazards = this.pastaRollerLaneHazards.filter(
+      (hazard) => hazard.active,
+    );
   }
 
   private clearEnemyProjectiles() {
-    this.bossProjectiles.forEach(
-      (projectile) => projectile.destroy(),
-    );
+    this.bossProjectiles.forEach((projectile) => projectile.destroy());
 
-    this.graterProjectiles.forEach(
-      (projectile) => projectile.destroy(),
-    );
+    this.graterProjectiles.forEach((projectile) => projectile.destroy());
 
-    this.colanderProjectiles.forEach(
-      (projectile) => projectile.destroy(),
-    );
+    this.colanderProjectiles.forEach((projectile) => projectile.destroy());
 
-    this.pepperProjectiles.forEach(
-      (projectile) => projectile.destroy(),
-    );
+    this.pepperProjectiles.forEach((projectile) => projectile.destroy());
 
-    this.doughStripProjectiles.forEach(
-      (projectile) => projectile.destroy(),
-    );
+    this.doughStripProjectiles.forEach((projectile) => projectile.destroy());
 
-    this.boilingWaterHazards.forEach(
-      (hazard) => hazard.destroy(),
-    );
+    this.boilingWaterHazards.forEach((hazard) => hazard.destroy());
 
-    this.rollingPinTrails.forEach(
-      (trail) => trail.destroy(),
-    );
+    this.rollingPinTrails.forEach((trail) => trail.destroy());
 
-    this.pastaRollerLaneHazards.forEach(
-      (hazard) => hazard.destroy(),
-    );
+    this.pastaRollerLaneHazards.forEach((hazard) => hazard.destroy());
 
     this.bossProjectiles = [];
     this.graterProjectiles = [];
@@ -818,101 +626,64 @@ export class GameScene extends Phaser.Scene {
     this.pastaRollerLaneHazards = [];
   }
 
-  private checkProjectileEnemyCollisions(
-    time: number,
-  ) {
-    const projectiles =
-      this.shootingManager.getProjectiles();
+  private checkProjectileEnemyCollisions(time: number) {
+    const projectiles = this.shootingManager.getProjectiles();
 
     projectiles.forEach((projectile) => {
       this.enemies.forEach((enemy) => {
-        if (
-          !projectile.active ||
-          !enemy.active
-        ) {
+        if (!projectile.active || !enemy.active) {
           return;
         }
 
-        if (
-          !this.physics.overlap(
-            projectile,
-            enemy,
-          )
-        ) {
+        if (!this.physics.overlap(projectile, enemy)) {
           return;
         }
 
         const { x, y } = enemy;
 
-        const damage =
-          this.shootingManager.getProjectileDamage(
-            projectile,
-          );
+        const damage = this.shootingManager.getProjectileDamage(projectile);
 
         projectile.destroy();
         this.statsManager.recordHit();
 
-        const enemyDefeated =
-          enemy.takeDamage(damage);
+        const enemyDefeated = enemy.takeDamage(damage);
 
         if (!enemyDefeated) {
           return;
         }
 
-        this.statsManager.recordEnemyDefeated(
-          time,
-        );
+        this.statsManager.recordEnemyDefeated(time);
 
         this.addComboScore(100);
         this.updateComboHud();
 
-        this.powerUpManager.trySpawn(
-          x,
-          y,
-        );
+        this.powerUpManager.trySpawn(x, y);
       });
     });
   }
 
   private checkProjectileBossCollisions() {
-    if (
-      !this.boss?.active ||
-      !this.isBossActive
-    ) {
+    if (!this.boss?.active || !this.isBossActive) {
       return;
     }
 
-    const projectiles =
-      this.shootingManager.getProjectiles();
+    const projectiles = this.shootingManager.getProjectiles();
 
     projectiles.forEach((projectile) => {
-      if (
-        !projectile.active ||
-        !this.boss?.active ||
-        !this.isBossActive
-      ) {
+      if (!projectile.active || !this.boss?.active || !this.isBossActive) {
         return;
       }
 
-      if (
-        !this.physics.overlap(
-          projectile,
-          this.boss,
-        )
-      ) {
+      if (!this.physics.overlap(projectile, this.boss)) {
         return;
       }
 
-      const damage =
-        this.shootingManager.getProjectileDamage(
-          projectile,
-        );
+      const damage = this.shootingManager.getProjectileDamage(projectile);
 
       projectile.destroy();
       this.statsManager.recordHit();
 
-      const bossDefeated =
-        this.boss.takeDamage(damage);
+      const bossDefeated = this.boss.takeDamage(damage);
 
       this.updateBossHealthBar();
 
@@ -923,21 +694,12 @@ export class GameScene extends Phaser.Scene {
   }
 
   private checkEnemyPlayerCollisions() {
-    if (
-      this.isPlayerInvulnerable ||
-      this.isPlayerRespawning
-    ) {
+    if (this.isPlayerInvulnerable || this.isPlayerRespawning) {
       return;
     }
 
     for (const enemy of this.enemies) {
-      if (
-        !enemy.active ||
-        !this.physics.overlap(
-          this.player,
-          enemy,
-        )
-      ) {
+      if (!enemy.active || !this.physics.overlap(this.player, enemy)) {
         continue;
       }
 
@@ -949,34 +711,21 @@ export class GameScene extends Phaser.Scene {
   }
 
   private checkHostileProjectilePlayerCollisions() {
-    if (
-      this.isPlayerInvulnerable ||
-      this.isPlayerRespawning
-    ) {
+    if (this.isPlayerInvulnerable || this.isPlayerRespawning) {
       return;
     }
 
-    const destructibleHazards:
-      Phaser.Physics.Arcade.Sprite[] = [
-        ...this.bossProjectiles,
-        ...this.graterProjectiles,
-        ...this.colanderProjectiles,
-        ...this.pepperProjectiles,
-        ...this.doughStripProjectiles,
-        ...this.boilingWaterHazards,
-      ];
+    const destructibleHazards: Phaser.Physics.Arcade.Sprite[] = [
+      ...this.bossProjectiles,
+      ...this.graterProjectiles,
+      ...this.colanderProjectiles,
+      ...this.pepperProjectiles,
+      ...this.doughStripProjectiles,
+      ...this.boilingWaterHazards,
+    ];
 
-    for (
-      const hazard of
-      destructibleHazards
-    ) {
-      if (
-        !hazard.active ||
-        !this.physics.overlap(
-          this.player,
-          hazard,
-        )
-      ) {
+    for (const hazard of destructibleHazards) {
+      if (!hazard.active || !this.physics.overlap(this.player, hazard)) {
         continue;
       }
 
@@ -986,17 +735,8 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
-    for (
-      const trail of
-      this.rollingPinTrails
-    ) {
-      if (
-        !trail.active ||
-        !this.physics.overlap(
-          this.player,
-          trail,
-        )
-      ) {
+    for (const trail of this.rollingPinTrails) {
+      if (!trail.active || !this.physics.overlap(this.player, trail)) {
         continue;
       }
 
@@ -1004,17 +744,8 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
-    for (
-      const roller of
-      this.pastaRollerLaneHazards
-    ) {
-      if (
-        !roller.active ||
-        !this.physics.overlap(
-          this.player,
-          roller,
-        )
-      ) {
+    for (const roller of this.pastaRollerLaneHazards) {
+      if (!roller.active || !this.physics.overlap(this.player, roller)) {
         continue;
       }
 
@@ -1033,53 +764,32 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
-    this.powerUpManager
-      .getActivePowerUps()
-      .forEach((powerUp) => {
-        if (
-          !powerUp.active ||
-          !this.physics.overlap(
-            this.player,
-            powerUp,
-          )
-        ) {
-          return;
-        }
+    this.powerUpManager.getActivePowerUps().forEach((powerUp) => {
+      if (!powerUp.active || !this.physics.overlap(this.player, powerUp)) {
+        return;
+      }
 
-        this.powerUpManager.activatePowerUp(
-          powerUp.getPowerUpType(),
-        );
+      this.powerUpManager.activatePowerUp(powerUp.getPowerUpType());
 
-        this.powerUpManager.removePowerUp(
-          powerUp,
-        );
-      });
+      this.powerUpManager.removePowerUp(powerUp);
+    });
   }
 
   private damagePlayer() {
-    if (
-      this.powerUpManager.consumeShield()
-    ) {
+    if (this.powerUpManager.consumeShield()) {
       return;
     }
 
     this.statsManager.resetCombo();
     this.updateComboHud();
 
-    this.hitEffectManager.play(
-      this.player.x,
-      this.player.y,
-    );
+    this.hitEffectManager.play(this.player.x, this.player.y);
 
     this.lives -= 1;
 
-    this.uiManager.updateLives(
-      this.lives,
-    );
+    this.uiManager.updateLives(this.lives);
 
-    if (
-      this.lives <= 0
-    ) {
+    if (this.lives <= 0) {
       this.gameOver();
       return;
     }
@@ -1094,37 +804,26 @@ export class GameScene extends Phaser.Scene {
     this.player.setVelocity(0, 0);
     this.player.setVisible(false);
 
-    const body =
-      this.player.body as Phaser.Physics.Arcade.Body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
 
     body.enable = false;
 
-    this.time.delayedCall(
-      RESPAWN_DELAY,
-      () => {
-        if (
-          this.isGameOver ||
-          this.isStageClear ||
-          this.isGameComplete
-        ) {
-          return;
-        }
+    this.time.delayedCall(RESPAWN_DELAY, () => {
+      if (this.isGameOver || this.isStageClear || this.isGameComplete) {
+        return;
+      }
 
-        this.player.setPosition(
-          PLAYER_START_X,
-          PLAYER_START_Y,
-        );
+      this.player.setPosition(PLAYER_START_X, PLAYER_START_Y);
 
-        body.enable = true;
+      body.enable = true;
 
-        this.player.setVisible(true);
-        this.player.setAlpha(1);
+      this.player.setVisible(true);
+      this.player.setAlpha(1);
 
-        this.isPlayerRespawning = false;
+      this.isPlayerRespawning = false;
 
-        this.startInvulnerabilityBlink();
-      },
-    );
+      this.startInvulnerabilityBlink();
+    });
   }
 
   private startInvulnerabilityBlink() {
@@ -1154,8 +853,7 @@ export class GameScene extends Phaser.Scene {
     this.player.setVelocity(0, 0);
     this.player.setVisible(false);
 
-    const body =
-      this.player.body as Phaser.Physics.Arcade.Body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
 
     body.enable = false;
 
@@ -1166,41 +864,25 @@ export class GameScene extends Phaser.Scene {
 
     this.destroyBossHealthBar();
 
-    this.uiManager.showGameOver(
-      () => {
-        if (!this.isGameOver) {
-          return;
-        }
+    this.uiManager.showGameOver(() => {
+      if (!this.isGameOver) {
+        return;
+      }
 
-        this.showStageResults(
-          "GAME OVER",
-        );
-      },
-    );
+      this.showStageResults("GAME OVER");
+    });
   }
 
-  private addScore(
-    points: number,
-  ) {
-    this.statsManager.addScore(
-      points,
-    );
+  private addScore(points: number) {
+    this.statsManager.addScore(points);
 
-    this.uiManager.updateScore(
-      this.statsManager.getScore(),
-    );
+    this.uiManager.updateScore(this.statsManager.getScore());
   }
 
-  private addComboScore(
-    points: number,
-  ) {
-    this.statsManager.addComboScore(
-      points,
-    );
+  private addComboScore(points: number) {
+    this.statsManager.addComboScore(points);
 
-    this.uiManager.updateScore(
-      this.statsManager.getScore(),
-    );
+    this.uiManager.updateScore(this.statsManager.getScore());
   }
 
   private updateComboHud() {
@@ -1211,112 +893,61 @@ export class GameScene extends Phaser.Scene {
   }
 
   private handleWavesComplete() {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
-    this.uiManager.showBossWarning(
-      () => {
-        if (
-          this.isGameOver ||
-          this.isStageClear ||
-          this.isGameComplete
-        ) {
-          return;
-        }
+    this.uiManager.showBossWarning(() => {
+      if (this.isGameOver || this.isStageClear || this.isGameComplete) {
+        return;
+      }
 
-        this.spawnBoss();
-      },
-    );
+      this.spawnBoss();
+    });
   }
 
   private spawnBoss() {
-    if (
-      this.isGameOver ||
-      this.isStageClear ||
-      this.isGameComplete
-    ) {
+    if (this.isGameOver || this.isStageClear || this.isGameComplete) {
       return;
     }
 
     this.isBossActive = true;
 
-    this.uiManager.setWaveLabel(
-      "BOSS",
-    );
+    this.uiManager.setWaveLabel("BOSS");
 
-    if (
-      this.currentStage === 2
-    ) {
-      this.boss =
-        new PastaMachineBoss(
-          this,
-          112,
-          55,
-        );
+    if (this.currentStage === 2) {
+      this.boss = new PastaMachineBoss(this, 112, 55);
     } else {
-      this.boss =
-        new Boss(
-          this,
-          112,
-          55,
-        );
+      this.boss = new Boss(this, 112, 55);
     }
 
     this.createBossHealthBar();
   }
 
   private createBossHealthBar() {
-    this.bossHealthBarBackground =
-      this.add.graphics();
+    this.bossHealthBarBackground = this.add.graphics();
 
-    this.bossHealthBar =
-      this.add.graphics();
+    this.bossHealthBar = this.add.graphics();
 
-    this.bossHealthBarBackground.fillStyle(
-      0x5c201a,
-      1,
-    );
+    this.bossHealthBarBackground.fillStyle(0x5c201a, 1);
 
-    this.bossHealthBarBackground.fillRect(
-      42,
-      30,
-      140,
-      6,
-    );
+    this.bossHealthBarBackground.fillRect(42, 30, 140, 6);
 
     this.updateBossHealthBar();
   }
 
   private updateBossHealthBar() {
-    if (
-      !this.boss ||
-      !this.bossHealthBar
-    ) {
+    if (!this.boss || !this.bossHealthBar) {
       return;
     }
 
-    const healthPercent =
-      this.boss.getHealth() /
-      this.boss.getMaxHealth();
+    const healthPercent = this.boss.getHealth() / this.boss.getMaxHealth();
 
     this.bossHealthBar.clear();
 
-    this.bossHealthBar.fillStyle(
-      0xe84a32,
-      1,
-    );
+    this.bossHealthBar.fillStyle(0xe84a32, 1);
 
-    this.bossHealthBar.fillRect(
-      44,
-      32,
-      136 * healthPercent,
-      2,
-    );
+    this.bossHealthBar.fillRect(44, 32, 136 * healthPercent, 2);
   }
 
   private destroyBossHealthBar() {
@@ -1353,56 +984,40 @@ export class GameScene extends Phaser.Scene {
     this.player.setVelocity(0, 0);
     this.player.setVisible(false);
 
-    const body =
-      this.player.body as Phaser.Physics.Arcade.Body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
 
     body.enable = false;
 
     this.shootingManager.clear();
     this.powerUpManager.clear();
 
-    this.uiManager.showStageClear(
-      this.currentStage,
-      () => {
-        if (
-          !this.isStageClear
-        ) {
-          return;
-        }
+    this.uiManager.showStageClear(this.currentStage, () => {
+      if (!this.isStageClear) {
+        return;
+      }
 
-        this.showStageResults(
-          `STAGE ${this.currentStage
-            .toString()
-            .padStart(2, "0")} CLEAR`,
-        );
-      },
-    );
+      this.showStageResults(
+        `STAGE ${this.currentStage.toString().padStart(2, "0")} CLEAR`,
+      );
+    });
   }
 
-  private showStageResults(
-    title: string,
-  ) {
+  private showStageResults(title: string) {
     this.isResultsVisible = true;
 
     this.player.setVisible(false);
 
-    const body =
-      this.player.body as Phaser.Physics.Arcade.Body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
 
     body.enable = false;
 
     this.uiManager.showResults({
       title,
-      score:
-        this.statsManager.getScore(),
-      enemiesDefeated:
-        this.statsManager.getEnemiesDefeated(),
-      shotsFired:
-        this.statsManager.getShotsFired(),
-      hits:
-        this.statsManager.getHits(),
-      accuracy:
-        this.statsManager.getAccuracy(),
+      score: this.statsManager.getScore(),
+      enemiesDefeated: this.statsManager.getEnemiesDefeated(),
+      shotsFired: this.statsManager.getShotsFired(),
+      hits: this.statsManager.getHits(),
+      accuracy: this.statsManager.getAccuracy(),
     });
   }
 
@@ -1419,13 +1034,10 @@ export class GameScene extends Phaser.Scene {
     this.player.setVelocity(0, 0);
     this.player.setVisible(false);
 
-    const body =
-      this.player.body as Phaser.Physics.Arcade.Body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
 
     body.enable = false;
 
-    this.uiManager.showGameComplete(
-      this.statsManager.getScore(),
-    );
+    this.uiManager.showGameComplete(this.statsManager.getScore());
   }
 }
